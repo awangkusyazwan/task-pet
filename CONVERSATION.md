@@ -1,4 +1,4 @@
-# Full conversation — Task Pet / Coin Purr
+# Full conversation — Task Pet
 
 **Updated:** 2026-12-09T20:08:03.835Z  
 **Model:** alibaba-token-plan / deepseek-v4.1-flash-1017  
