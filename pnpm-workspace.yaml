@@ -1,2 +1,11 @@
+# pnpm 11.23+ reads allowBuilds; pnpm 10 through 11.22 read
+# onlyBuiltDependencies. Keep both so Cloudflare Workers Builds can install
+# native postinstall scripts regardless of the pnpm version it selects.
 allowBuilds:
   esbuild: true
+  sharp: true
+  workerd: true
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - workerd

@@ -31,6 +31,27 @@ pnpm build        # production build into dist/
 pnpm preview      # serve the production build
 ```
 
+## Deploying to Cloudflare Workers
+
+This is a static SPA: run `pnpm build` and point Workers static assets at
+`dist/`.
+
+Workers Builds can fail during install with:
+
+```text
+ERR_PNPM_IGNORED_BUILDS  Ignored build scripts: esbuild, workerd, sharp
+```
+
+pnpm blocks native postinstall scripts unless they are approved.
+`pnpm-workspace.yaml` approves them in both formats:
+
+- `allowBuilds` for pnpm 11.23+ and pnpm 12;
+- `onlyBuiltDependencies` for pnpm 10 through 11.22.
+
+If the build image still picks an older pnpm, set `PNPM_VERSION=12.21.0` in
+**Settings → Build → Build variables and secrets**. The `packageManager` field
+should already pin that version, but the build variable makes it explicit.
+
 ## How the loop works
 
 - A fresh session starts with three unfinished to-dos, **0 coins**, and **0 food**.
@@ -143,6 +164,7 @@ src/
 eslint.config.js              ESLint flat config
 .prettierrc.json              Prettier config
 .nvmrc                        Node version for local tooling
+pnpm-workspace.yaml           pnpm build-script approvals
 LICENSE                       MIT license
 AI-NOTES.md                   AI decision/verification notes
 CONVERSATION.md               full prompt/response transcript
