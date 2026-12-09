@@ -3,6 +3,9 @@
 [![CI](https://github.com/awangkusyazwan/task-pet/actions/workflows/ci.yml/badge.svg)](https://github.com/awangkusyazwan/task-pet/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> [!NOTE]
+> This app is live at https://task-pet.awangkusyazwan.my
+
 A tiny single-page game: finish to-dos, earn coins, buy food, and feed your cat. No login, no persistence, no extra game loops — everything resets when the tab closes or refreshes.
 
 ## Stack
