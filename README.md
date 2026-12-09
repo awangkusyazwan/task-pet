@@ -1,5 +1,8 @@
 # Task Pet
 
+[![CI](https://github.com/awangkusyazwan/task-pet/actions/workflows/ci.yml/badge.svg)](https://github.com/awangkusyazwan/task-pet/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A tiny single-page game: finish to-dos, earn coins, buy food, and feed your cat. No login, no persistence, no extra game loops — everything resets when the tab closes or refreshes.
 
 ## Stack
@@ -11,7 +14,7 @@ A tiny single-page game: finish to-dos, earn coins, buy food, and feed your cat.
 
 ## Run it
 
-Requires Node.js 20+ and pnpm.
+Requires Node.js 20.19+ (see `.nvmrc`) and pnpm 12 (pinned through `packageManager`).
 
 ```bash
 pnpm install
@@ -21,9 +24,11 @@ pnpm dev
 Other scripts:
 
 ```bash
-pnpm test    # 19 Vitest + Testing Library checks
-pnpm build   # production build into dist/
-pnpm preview # serve the production build
+pnpm test         # Vitest + Testing Library
+pnpm lint         # ESLint
+pnpm format:check # Prettier check (pnpm format writes fixes)
+pnpm build        # production build into dist/
+pnpm preview      # serve the production build
 ```
 
 ## How the loop works
@@ -57,21 +62,26 @@ pnpm preview # serve the production build
 
 ### Automated result
 
-Last run: **2 test files, 19 tests passed** (`pnpm test`).
+All tests pass (`pnpm test`). The same suite runs in CI together with ESLint,
+Prettier, and a production build on every push and pull request; the badge at
+the top of this file links to the latest run.
 
 Coverage includes:
 
 - initial three tasks / 0 coins / 0 food and naming the cat;
+- unknown to-do IDs are ignored;
 - one coin on first completion and none on repeat taps;
 - one coin under rapid repeated completion taps;
-- purchase affordability, exact 2-coin/1-food exchange, and spending after all
-  tasks are complete;
+- purchase affordability, the exact 2-coin/1-food exchange, and spending after
+  all tasks are complete;
 - rapid Buy taps with 5 coins (2 food, 1 coin left) and with exactly 2 coins
   (exactly 1 food bought);
 - feeding uses 1 food and keeps coins, no-food warning changes nothing, rapid
   feeds with 2 food and with exactly 1 food never go negative;
 - an unavailable action can be dismissed and valid actions still work;
-- the modal traps Tab focus and returns focus to its trigger when closed.
+- the modal exposes `role="dialog"` and `aria-modal`, traps Tab focus, closes on
+  Escape, and returns focus to its trigger when closed;
+- the supply balance is a polite live region.
 
 ### Main flow observed
 
@@ -87,7 +97,7 @@ food!”.
 - Rapid Feed taps with exactly 1 food used it once and left food at **0**.
 - Buy/Feed unavailable actions left both amounts unchanged and did not report success.
 - After all tasks were done, the remaining coins could still be spent.
-- Headless Chrome at 320, 375, 768, 1024, and 1440 px showed no horizontal  overflow or console errors.
+- Headless Chrome at 320, 375, 768, 1024, and 1440 px showed no horizontal overflow or console errors.
 
 Not verified: physical iOS/Android devices. No backend was built, which is
 explicitly optional.
@@ -111,9 +121,10 @@ the modal only for feed confirmation.
 ## AI use
 
 This build used one OpenCode session, including an interrupted first attempt and
-the continuing implementation/audit turns. See `AI-NOTES.md` for the required
-kept/changed/rejected decision and verification notes, and `CONVERSATION.md` for
-the exported prompt/response transcript.
+the continuing implementation, PRD audit, independent review, and follow-up
+fixes. See `AI-NOTES.md` for the kept/changed/rejected decision record and
+verification notes, and `CONVERSATION.md` for the exported prompt/response
+transcript.
 
 ## Project map
 
@@ -128,6 +139,11 @@ src/
   styles.css                  responsive visual design
   test/App.test.jsx           user-story integration tests
   test/store.test.js          reducer guard tests
+.github/workflows/ci.yml      CI: format, lint, test, build
+eslint.config.js              ESLint flat config
+.prettierrc.json              Prettier config
+.nvmrc                        Node version for local tooling
+LICENSE                       MIT license
 AI-NOTES.md                   AI decision/verification notes
 CONVERSATION.md               full prompt/response transcript
 ```
