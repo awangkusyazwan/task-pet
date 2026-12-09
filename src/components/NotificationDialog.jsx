@@ -1,11 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useApp } from "../context/AppContext.jsx";
-import {
-  BowlIcon,
-  CoinIcon,
-  FishIcon,
-  PawIcon,
-} from "./Icons.jsx";
+import { BowlIcon, CoinIcon, FishIcon, PawIcon } from "./Icons.jsx";
 
 const NOTIFICATION_ICONS = {
   coin: CoinIcon,

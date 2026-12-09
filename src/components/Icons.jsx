@@ -6,8 +6,22 @@ export const CoinIcon = ({ className = "" }) => {
       aria-hidden="true"
       focusable="false"
     >
-      <circle cx="12" cy="12" r="9.25" fill="#F5C451" stroke="#D79A25" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="6.4" fill="none" stroke="#FBE3A2" strokeWidth="1.2" />
+      <circle
+        cx="12"
+        cy="12"
+        r="9.25"
+        fill="#F5C451"
+        stroke="#D79A25"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="6.4"
+        fill="none"
+        stroke="#FBE3A2"
+        strokeWidth="1.2"
+      />
       <circle cx="9.2" cy="9.4" r="1.35" fill="#A96C13" />
       <circle cx="14.8" cy="9.1" r="1.35" fill="#A96C13" />
       <circle cx="8" cy="13.2" r="1.2" fill="#A96C13" />
@@ -33,7 +47,12 @@ export const BowlIcon = ({ className = "" }) => {
         d="M4 11h16l-1.8 7.1a2.2 2.2 0 0 1-2.14 1.65H7.94A2.2 2.2 0 0 1 5.8 18.1L4 11Z"
         fill="currentColor"
       />
-      <path d="M3 10.2h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path
+        d="M3 10.2h18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
       <path
         d="M8.1 8.2c-.55-1.4.87-1.9.4-3.2M12 8.2c-.55-1.4.87-1.9.4-3.2M15.9 8.2c-.55-1.4.87-1.9.4-3.2"
         stroke="currentColor"
@@ -92,10 +111,34 @@ export const PawIcon = ({ className = "" }) => {
       aria-hidden="true"
       focusable="false"
     >
-      <ellipse cx="6.7" cy="9.5" rx="2.1" ry="2.7" transform="rotate(-22 6.7 9.5)" />
-      <ellipse cx="11.1" cy="6.8" rx="2.1" ry="2.8" transform="rotate(-7 11.1 6.8)" />
-      <ellipse cx="16.1" cy="7.7" rx="2.1" ry="2.8" transform="rotate(10 16.1 7.7)" />
-      <ellipse cx="19.6" cy="11.6" rx="2" ry="2.6" transform="rotate(25 19.6 11.6)" />
+      <ellipse
+        cx="6.7"
+        cy="9.5"
+        rx="2.1"
+        ry="2.7"
+        transform="rotate(-22 6.7 9.5)"
+      />
+      <ellipse
+        cx="11.1"
+        cy="6.8"
+        rx="2.1"
+        ry="2.8"
+        transform="rotate(-7 11.1 6.8)"
+      />
+      <ellipse
+        cx="16.1"
+        cy="7.7"
+        rx="2.1"
+        ry="2.8"
+        transform="rotate(10 16.1 7.7)"
+      />
+      <ellipse
+        cx="19.6"
+        cy="11.6"
+        rx="2"
+        ry="2.6"
+        transform="rotate(25 19.6 11.6)"
+      />
       <path d="M12.6 11.1c2.9-.4 6 1.4 6.6 4.3.6 3-1.7 4.9-4.4 4.4-1.4-.3-2.6-.2-3.9.1-2.7.7-4.9-1.4-4.1-4.3.7-2.7 3-4.2 5.8-4.5Z" />
     </svg>
   );
@@ -163,7 +206,14 @@ export const DishesIcon = ({ className = "" }) => {
       focusable="false"
     >
       <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="12" cy="12" r="4.3" stroke="currentColor" strokeWidth="1.5" opacity=".7" />
+      <circle
+        cx="12"
+        cy="12"
+        r="4.3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        opacity=".7"
+      />
       <path
         d="M18.8 5.2c.7-.7 1.5.2.9.9M20.3 8.1c.9-.2 1.2.9.3 1.2"
         stroke="currentColor"

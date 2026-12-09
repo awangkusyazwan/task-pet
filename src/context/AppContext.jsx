@@ -20,7 +20,10 @@ export const AppProvider = ({ children }) => {
   const [notification, setNotification] = useState(null);
 
   const namePet = useCallback((rawName) => {
-    const cleanName = rawName.trim().replace(/\s+/g, " ").slice(0, PET_NAME_MAX_LENGTH);
+    const cleanName = rawName
+      .trim()
+      .replace(/\s+/g, " ")
+      .slice(0, PET_NAME_MAX_LENGTH);
     if (!cleanName) return false;
 
     setPetName(cleanName);
@@ -46,11 +49,7 @@ export const AppProvider = ({ children }) => {
     [petName, namePet, notification, notify, dismissNotification],
   );
 
-  return (
-    <AppContext.Provider value={value}>
-      {children}
-    </AppContext.Provider>
-  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
 
 export const useApp = () => {
