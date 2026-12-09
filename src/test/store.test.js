@@ -17,6 +17,15 @@ describe("game store", () => {
     expect(state.todos.every((todo) => todo.done === false)).toBe(true);
   });
 
+  it("ignores an unknown to-do id without changing the balance", () => {
+    const store = createStore();
+
+    store.dispatch(completeTodo("not-a-real-task"));
+
+    expect(store.getState().game).toMatchObject({ coins: 0, food: 0 });
+    expect(store.getState().game.todos.every((todo) => !todo.done)).toBe(true);
+  });
+
   it("awards exactly one coin the first time a to-do is completed", () => {
     const store = createStore();
 
@@ -47,12 +56,28 @@ describe("game store", () => {
     expect(store.getState().game).toMatchObject({ coins: 1, food: 2 });
   });
 
+  it("buys exactly one food when the balance is exactly 2 coins", () => {
+    const store = createStore({ coins: 2 });
+
+    store.dispatch(buyFood());
+
+    expect(store.getState().game).toMatchObject({ coins: 0, food: 1 });
+  });
+
   it("does not change coins or food when the user cannot afford food", () => {
     const store = createStore({ coins: 1, food: 0 });
 
     store.dispatch(buyFood());
 
     expect(store.getState().game).toMatchObject({ coins: 1, food: 0 });
+  });
+
+  it("feeds exactly once when there is exactly 1 food", () => {
+    const store = createStore({ coins: 0, food: 1 });
+
+    store.dispatch(feedPet());
+
+    expect(store.getState().game).toMatchObject({ coins: 0, food: 0 });
   });
 
   it("never consumes the same food twice", () => {

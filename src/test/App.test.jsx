@@ -91,7 +91,9 @@ describe("Task Pet app", () => {
     expect(
       within(dialog).getByRole("heading", { name: "Not enough coins" }),
     ).toBeInTheDocument();
-    expect(within(dialog).getByText(/this tap did not change anything/i)).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(/this tap did not change anything/i),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("coin-balance")).toHaveTextContent(/^0$/);
     expect(screen.getByTestId("food-count")).toHaveTextContent(/^0$/);
 
@@ -124,6 +126,26 @@ describe("Task Pet app", () => {
     expect(actionButton).toHaveFocus();
 
     await user.click(actionButton);
+    expect(buyButton).toHaveFocus();
+  });
+
+  it("exposes an accessible modal, closes on Escape, and restores focus", async () => {
+    const { user } = renderApp();
+    const supplies = screen.getByLabelText("Your supplies");
+    const buyButton = screen.getByRole("button", { name: /buy food/i });
+
+    expect(supplies).toHaveAttribute("aria-live", "polite");
+
+    await user.click(buyButton);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(dialog).toHaveAccessibleName("Not enough coins");
+    expect(dialog).toHaveAccessibleDescription(/food costs 2 coins/i);
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(buyButton).toHaveFocus();
   });
 
