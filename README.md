@@ -11,10 +11,11 @@ A tiny single-page game: finish to-dos, earn coins, buy food, and feed your cat.
 - Redux Toolkit for the coin/food/to-do economy
 - Context API for the cat's name and the notification modal
 - pnpm, Vitest, React Testing Library
+- Wrangler for Cloudflare Workers static-assets deployment
 
 ## Run it
 
-Requires Node.js 20.19+ (see `.nvmrc`) and pnpm 12 (pinned through `packageManager`).
+Requires Node.js 22.12+ (CI uses the version in `.nvmrc`, currently Node 24.22.1) and pnpm 12 (pinned through `packageManager`).
 
 ```bash
 pnpm install
@@ -24,19 +25,43 @@ pnpm dev
 Other scripts:
 
 ```bash
-pnpm test         # Vitest + Testing Library
-pnpm lint         # ESLint
-pnpm format:check # Prettier check (pnpm format writes fixes)
-pnpm build        # production build into dist/
-pnpm preview      # serve the production build
+pnpm test          # Vitest + Testing Library
+pnpm lint          # ESLint
+pnpm format:check  # Prettier check (pnpm format writes fixes)
+pnpm build         # production build into dist/
+pnpm preview       # serve the production build
+pnpm deploy        # deploy dist/ to Cloudflare Workers
+pnpm deploy:dry-run # validate wrangler.jsonc without uploading
 ```
 
 ## Deploying to Cloudflare Workers
 
-This is a static SPA: run `pnpm build` and point Workers static assets at
-`dist/`.
+This is a static SPA. `wrangler.jsonc` deploys `dist/` as Workers static
+assets and falls back to `index.html` for client-side routes.
 
-Workers Builds can fail during install with:
+Workers Builds settings:
+
+- **Build command:** `pnpm build`
+- **Deploy command:** `npx wrangler deploy` (or `pnpm run deploy`)
+- **Root directory:** repository root
+
+This repo intentionally uses Wrangler's static-assets mode. If the Workers Builds
+project currently uses `cf deploy`, change the deploy command to
+`npx wrangler deploy`; `cf` expects `cloudflare.config.ts`.
+
+The committed `wrangler.jsonc` also stops Cloudflare's automatic configuration
+from adding the Cloudflare Vite plugin v2. That plugin now requires
+`cloudflare.config.ts` and ignores `wrangler.jsonc`, so auto-configuring a Vite
+project into v1-style config fails with:
+
+```text
+Found `wrangler.jsonc` but no `cloudflare.config.ts`
+```
+
+If the Worker already exists under another name, update `name` in
+`wrangler.jsonc` before deploying.
+
+Workers Builds can also fail during install with:
 
 ```text
 ERR_PNPM_IGNORED_BUILDS  Ignored build scripts: esbuild, workerd, sharp
@@ -160,11 +185,12 @@ src/
   styles.css                  responsive visual design
   test/App.test.jsx           user-story integration tests
   test/store.test.js          reducer guard tests
-.github/workflows/ci.yml      CI: format, lint, test, build
+.github/workflows/ci.yml      CI: format, lint, test, build, deploy dry-run
 eslint.config.js              ESLint flat config
 .prettierrc.json              Prettier config
 .nvmrc                        Node version for local tooling
 pnpm-workspace.yaml           pnpm build-script approvals
+wrangler.jsonc                Cloudflare Workers static-assets config
 LICENSE                       MIT license
 AI-NOTES.md                   AI decision/verification notes
 CONVERSATION.md               full prompt/response transcript

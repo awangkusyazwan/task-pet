@@ -43,3 +43,6 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Validate Cloudflare deploy config
+        run: pnpm deploy:dry-run

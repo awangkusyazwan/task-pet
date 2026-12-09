@@ -61,6 +61,8 @@ non-focusable control.
 - `pnpm why vite`: one Vite copy (6.4.6) shared by Vite and Vitest 3.
 - `pnpm install --frozen-lockfile` with pnpm 10 and pnpm 12: both ran the
   `esbuild` postinstall using the matching build-approval format.
+- `pnpm deploy:dry-run`: Wrangler read the built `dist/` assets and validated
+  `wrangler.jsonc` without uploading or authenticating.
 - Headless Chrome: main earn–buy–feed flow, success modal, empty-bowl modal,
   Escape-to-close, focus return, no console errors, and no horizontal overflow
   at 320–1440 px.
