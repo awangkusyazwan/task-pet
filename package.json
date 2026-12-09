@@ -2,14 +2,22 @@
   "name": "task-pet",
   "private": true,
   "version": "1.0.0",
+  "description": "A tiny React SPA: finish chores, earn coins, buy food, and feed your cat.",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.7",
@@ -18,12 +26,18 @@
     "react-redux": "^9.1.2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.5.0",
     "@testing-library/react": "^16.0.1",
     "@testing-library/user-event": "^14.5.2",
     "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "jsdom": "^25.0.1",
+    "prettier": "^3.10.2",
     "vite": "^6.4.6",
-    "vitest": "^2.1.2"
+    "vitest": "^3.2.7"
   }
 }
